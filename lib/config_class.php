@@ -32,7 +32,6 @@ abstract class Config {
     const DEFAULT_AVATAR = "default.png";
     const MAX_SIZE_AVATAR = 51200;
 
-
 }
 
 ?>
