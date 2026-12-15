@@ -11,7 +11,7 @@ abstract class AbstractDataBase {
         if ($this->mysqli->connect_errno) exit("Ошибка соединения с базой данных");
         $this->sq = $sq;
         $this->prefix = $prefix;
-        $this->mysqli("SET lc_time_names = 'ru-RU'");
+        $this->mysqli->query("SET lc_time_names = 'ru-RU'");
         $this->mysqli->set_charset("utf8");
     }
 
@@ -132,7 +132,7 @@ abstract class AbstractDataBase {
     }
 
     public function __destruct() {
-        if (($this->mysqli) && (!$this->mysql->connect_errno)) $this->mysqli->close();
+        if (($this->mysqli) && (!$this->mysqli->connect_errno)) $this->mysqli->close();
     }
 }
 
