@@ -48,6 +48,46 @@ class AbstractSelect {
         return $this->where($where, $values, $and);
     }
 
+    public function order($field, $ask = true) {
+        if (is_array($field)) {
+            $this->order = "ORDER BY ";
+            if (!is_array($ask)) {
+                $temp = array();
+                for ($i = 0; $i < count($field); $i++) $temp[] = $ask;
+                $ask = $temp;
+            }
+            for ($i = 0; $i < count($field); $i++) {
+                $this->order .= "`".$field[$i]."`";
+                if (!$ask[$i]) $this->order .= " DESC,";
+                else $this->order .= ",";
+            }
+            $this->order = substr($this->order, 0, -1);
+        }
+        else {
+            $this->order = "ORDER BY `$field`";
+            if (!$ask) $this->order .= " DESC";
+        }
+        return $this;
+    }
+
+    public function limit($count, $offset = 0) {
+        $count = (int) $count;
+        $offset = (int) $offset;
+        if ($count < 0 || $offset < 0) return false;
+        $this->limit = "LIMIT $offset, $count";
+        return $this;
+    }
+
+    public function rand() {
+        $this->order = "ORDER BY RAND()";
+    }
+
+    public function __toString() {
+        if ($this->from) $ret = "SELECT ".$this->from." ".$this->where." ".$this->order." ".$this->limit;
+        else $ret = "";
+        return $ret;
+    }
+
     private function addWhere($where, $and) {
         if ($this->where) {
             if ($and) $this->where .= " AND ";
@@ -57,8 +97,7 @@ class AbstractSelect {
         else $this->where = "WHERE $where";
     }
 
-    //      11:00
-
+    
 
 }
 
