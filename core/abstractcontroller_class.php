@@ -47,7 +47,7 @@ abstract class AbstractController {
         foreach ($modules as $key => $value) {
             $params[$key] = $value;
         }
-        return $this->view->render($layout, $params, true)
+        return $this->view->render($layout, $params, true);
     }
 
 
