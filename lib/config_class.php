@@ -24,6 +24,8 @@ abstract class Config {
 
     const FILE_MESSAGES = "/webserver/domains/SiteEngine.local/text/messages.ini";
 
+    const FORMAT_DATE = "%d.%m.%Y %H:%M:%S";
+
     const COUNT_ARTICLES_ON_PAGE = 3;
     const COUNT_SHOW_PAGES = 10;
 
