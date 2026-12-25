@@ -4,7 +4,6 @@ abstract class ObjectDB extends AbstractObjectDB {
 
     private static $months = array("янв", "фев", "март", "апр", "май", "июнь", "июль", "авг", "сен", "окт", "ноя", "дек");
 
-    #[Override]
     public function __constract($table) {
         parent::__constract($table, Config::FORMAT_DATE);
     }

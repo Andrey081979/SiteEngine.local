@@ -36,6 +36,7 @@ class AbstractSelect {
             $where = $this->db->getQuery($where, $values);
             $this->addWhere($where, $and);
         }
+        return $this;
     }
 
     public function whereIn($field, $values, $and = true) {
